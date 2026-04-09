@@ -14,6 +14,10 @@ jobs:
   terraform-ci:
     name: "Terraform Validate & Plan"
     runs-on: ubuntu-latest
+
+    env:
+      # Prefijo TF_VAR_ mapea directamente variables en Terraform
+      TF_VAR_grafana_admin_password: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
     
     # Le decimos que todos los comandos corran dentro de la carpeta terraform
     defaults:
